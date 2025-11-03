@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Kriptografi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-color: #111827;
+            --card-bg: #1f2937;
+            --text-color: #f3f4f6;
+            --muted-text: #9ca3af;
+            --border-color: #374151;
+            --primary-glow: #8b5cf6;
+            --primary-glow-shadow: 0 0 15px 0 rgba(139, 92, 246, 0.4);
+            --danger-red: #ef4444;
+            --danger-hover: #dc2626;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.3); }
+            70% { box-shadow: 0 0 12px 2px rgba(139, 92, 246, 0.4); }
+            100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.3); }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image: url('https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdW1pbTF0bHNmNTM5NmR2MHVoMjZvN3praWt6Z3Nlam9veWo5cGlnNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/78XCFBGOlS6keY1Bil/giphy.gif');
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 0.75rem; /* rounded corners */
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3), 0 4px 6px -2px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+
+            background: linear-gradient(to right, var(--primary-glow), #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        label {
+            display: block;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--muted-text);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 140px;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            box-sizing: border-box;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            resize: vertical;
+
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-glow);
+            /* Animasi glow saat di-klik */
+            animation: pulse-glow 1.5s infinite ease-in-out;
+        }
+
+        ::placeholder {
+            color: var(--muted-text);
+            opacity: 0.7;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        button {
+            display: inline-flex; 
+            align-items: center;
+            justify-content: center;
+            padding: 0.6rem 1.25rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            color: white;
+
+            background-size: 200% auto;
+            transition: background-position 0.3s ease-in-out, box-shadow 0.2s;
+        }
+
+        button svg {
+            width: 1.2em;
+            height: 1.2em;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        button.primary {
+            background-image: linear-gradient(to right, var(--primary-glow) 0%, #3b82f6 50%, var(--primary-glow) 100%);
+        }
+        button.primary:hover {
+            background-position: right center;
+            box-shadow: 0 4px 6px -1px rgba(139, 92, 246, 0.3);
+        }
+
+        button.danger {
+            background-image: linear-gradient(to right, #ef4444 0%, #f97316 50%, #ef4444 100%);
+        }
+        button.danger:hover {
+            background-position: right center;
+            box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3);
+        }
+
+        .message-box {
+            min-height: 1.5em; /* Reserve space */
+            text-align: center;
+            font-weight: 500;
+            color: var(--danger-red);
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Enkripsi & Dekripsi</h2>
+
+        <!-- a. Form untuk masukan plainteks -->
+        <label for="plaintext">Plainteks</label>
+        <textarea id="plaintext" placeholder="Masukkan teks asli di sini..."></textarea>
+
+        <!-- d. Hasil akhir program -->
+        <label for="ciphertext">Cipherteks</label>
+        <textarea id="ciphertext" placeholder="Hasil enkripsi/dekripsi akan muncul di sini..."></textarea>
+
+        <!-- Kotak pesan pengganti alert() -->
+        <div id="message-box" class="message-box"></div>
+
+        <div class="buttons">
+            <!-- Menambahkan SVG Icon ke tombol -->
+            <button class="primary" onclick="prosesEnkripsi()">
+                <!-- SVG Icon 'lock-closed' -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 0 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+                </svg>
+                Enkripsi
+            </button>
+            <button class="primary" onclick="prosesDekripsi()">
+                <!-- SVG Icon 'lock-open' -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 0 0-9 0v3.75m.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 10.5V6.75a4.5 4.5 0 0 0-9 0v3.75" />
+                </svg>
+                Dekripsi
+            </button>
+            <button class="danger" onclick="clearInput()">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12.576 0h11.218" />
+                </svg>
+                clear
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Kunci substitusi (sudah ditambahkan karakter A-Z, 0-9, dan simbol)
+        // Sesuai permintaan tugas "Tambahkan karakter yang dapat di enkripsi"
+        const kunci = {
+            // Lowercase
+            'a': '!', 'b': '@', 'c': '#', 'd': '$', 'e': '%', 'f': '^', 'g': '&', 
+            'h': '*', 'i': '(', 'j': ')', 'k': '-', 'l': '_', 'm': '+', 'n': '=',
+            'o': '{', 'p': '}', 'q': '[', 'r': ']', 's': '|', 't': '\\', 'u': ';', 
+            'v': ':', 'w': '"', 'x': "'", 'y': '<', 'z': '>',
+            
+            // Uppercase
+            'A': 'Z', 'B': 'Y', 'C': 'X', 'D': 'W', 'E': 'V', 'F': 'U', 'G': 'T', 
+            'H': 'S', 'I': 'R', 'J': 'Q', 'K': 'P', 'L': 'O', 'M': 'N', 'N': 'M', 
+            'O': 'L', 'P': 'K', 'Q': 'J', 'R': 'I', 'S': 'H', 'T': 'G', 'U': 'F', 
+            'V': 'E', 'W': 'D', 'X': 'C', 'Y': 'B', 'Z': 'A',
+            
+            // Numbers
+            '0': '9', '1': '8', '2': '7', '3': '6', '4': '5', 
+            '5': '4', '6': '3', '7': '2', '8': '1', '9': '0',
+            
+            // Punctuation & Space
+            ' ': '.', '.': '~', ',': '`', '?': '/', '!': '?',
+            '\n': '↵' // Menangani baris baru
+        };
+
+        // Membuat kunci balik (kunci dekripsi) secara otomatis
+        // Ini jauh lebih baik daripada mendefinisikannya manual
+        const kunciBalik = {};
+        for (const key in kunci) {
+            const value = kunci[key];
+            kunciBalik[value] = key;
+        }
+
+        // Variabel untuk elemen DOM
+        const plaintextEl = document.getElementById("plaintext");
+        const ciphertextEl = document.getElementById("ciphertext");
+        const messageBoxEl = document.getElementById("message-box");
+
+        // Timer untuk menghapus pesan
+        let messageTimer;
+
+        function showMessage(message) {
+            if (messageTimer) {
+                clearTimeout(messageTimer);
+            }
+            messageBoxEl.textContent = message;
+            messageTimer = setTimeout(() => {
+                messageBoxEl.textContent = "";
+                messageTimer = null;
+            }, 3000);
+        }
+        
+        function clearMessage() {
+            if (messageTimer) {
+                clearTimeout(messageTimer);
+                messageTimer = null;
+            }
+            messageBoxEl.textContent = "";
+        }
+
+        function enkripsi(teks) {
+            let hasil = "";
+            for (let i = 0; i < teks.length; i++) {
+                const huruf = teks[i];
+                // Jika huruf ada di kunci, ganti. Jika tidak, biarkan
+                hasil += kunci[huruf] || huruf; 
+            }
+            return hasil;
+        }
+
+        function dekripsi(teks) {
+            let hasil = "";
+            for (let i = 0; i < teks.length; i++) {
+                const karakter = teks[i];
+                // Jika karakter ada di kunciBalik, ganti. Jika tidak, biarkan
+                hasil += kunciBalik[karakter] || karakter;
+            }
+            return hasil;
+        }
+
+        function prosesEnkripsi() {
+            clearMessage();
+            const teks = plaintextEl.value;
+            if (!teks.trim()) {
+                showMessage("Masukkan plainteks terlebih dahulu!");
+                return;
+            }
+            ciphertextEl.value = enkripsi(teks);
+        }
+
+        function prosesDekripsi() {
+            clearMessage(); // Hapus pesan error sebelumnya
+            const teks = ciphertextEl.value;
+            if (!teks.trim()) {
+                showMessage("Masukkan cipherteks terlebih dahulu!");
+                return;
+            }
+            plaintextEl.value = dekripsi(teks);
+        }
+
+        function clearInput() {
+            plaintextEl.value = "";
+            ciphertextEl.value = "";
+            clearMessage(); 
+        }
+    </script>
+</body>
+</html>
+
